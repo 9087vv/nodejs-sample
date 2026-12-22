@@ -1,0 +1,19 @@
+version: v3
+
+stages:
+  - test
+  - build
+
+test:
+  image: daocloud/ci-node:18
+  script:
+    - npm install
+    - npm test
+
+build:
+  image: daocloud/ci-docker:latest
+  services:
+    - docker
+  script:
+    - docker build -t $DOCKER_IMAGE_NAME .
+    - docker push $DOCKER_IMAGE_NAME
