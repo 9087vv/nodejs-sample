@@ -1,13 +1,13 @@
-FROM node:16-alpine
+FROM node:6.11-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
-
-RUN npm config set registry https://registry.npmmirror.com && npm install
-
 COPY . /app/
+
+RUN rpm config set registry http://nexus.daocloud.io/repository/daocloud-npm
+
+RUN npm install
 
 EXPOSE 3000
 
-CMD ["npm", "start"]
+CMD npm start

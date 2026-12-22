@@ -1,4 +1,3 @@
-// 实验九 云原生应用开发示例 —— 主程序（对应手册 图9-1）
 var express = require('express');
 var fibonacci = function (n) {
     if (typeof n !== 'number' || isNaN(n)) {
@@ -39,9 +38,6 @@ app.get('/fib', function (req, res) {
 
 module.exports = app;
 
-if (require.main === module) {
-    var port = process.env.PORT || 3000;
-    app.listen(port, function () {
-        console.log('app is listening at port ' + port);
-    });
-}
+app.listen(3000, function () {
+    console.log('app is listening at port 3000');
+});

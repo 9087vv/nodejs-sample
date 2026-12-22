@@ -1,19 +1,29 @@
-version: v3
-
+version: 3
 stages:
-  - test
-  - build
-
-test:
-  image: daocloud/ci-node:18
+- 测试阶段
+- 构建阶段
+默认构建任务:
+  label: build
+  stage: 构建阶段
+  job_type: image_build
+  only:
+    branches:
+    - .*
+    tags:
+    - .*
+  build_dir: /
+  cache: true
+  dockerfile_path: /Dockerfile
+默认测试任务:
+  label: test
+  stage: 测试阶段
+  job_type: test
+  only:
+    branches:
+    - .*
+    tags:
+    - .*
+  image: node:6.11.0-wheezy
   script:
-    - npm install
-    - npm test
-
-build:
-  image: daocloud/ci-docker:latest
-  services:
-    - docker
-  script:
-    - docker build -t $DOCKER_IMAGE_NAME .
-    - docker push $DOCKER_IMAGE_NAME
+  - npm install
+  - npm test
